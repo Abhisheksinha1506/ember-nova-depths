@@ -1,0 +1,8 @@
+action-rpg
+fantasy
+magic
+rpg
+top-down
+browser-game
+html5-canvas
+javascript
