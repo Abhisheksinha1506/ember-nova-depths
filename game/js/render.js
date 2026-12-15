@@ -33,8 +33,8 @@ const RENDER = (() => {
     if (s.shake > 0) ctx.translate((Math.random() - 0.5) * s.shake * 20, (Math.random() - 0.5) * s.shake * 20);
     ctx.translate(ox, oy); ctx.scale(sc, sc);
 
-    zoneFloor(s);
-    zoneDecor(s);
+    zoneFloor(ctx, s);
+    zoneDecor(ctx, s);
 
     // portal
     if (s.portal && s.portal.active) {
@@ -91,7 +91,7 @@ const RENDER = (() => {
   }
 
   // ---------- zone floors ----------
-  function zoneFloor(s) {
+  function zoneFloor(ctx, s) {
     const zi = s.zone, W = DATA.world.w, H = DATA.world.h;
     if (zi === 0) { // Thornwilds — mossy jungle floor
       ctx.fillStyle = '#14261a'; ctx.fillRect(0, 0, W, H);
@@ -130,7 +130,7 @@ const RENDER = (() => {
       }
     }
   }
-  function zoneDecor(s) {
+  function zoneDecor(ctx, s) {
     const zi = s.zone, W = DATA.world.w, H = DATA.world.h;
     if (zi === 0) {
       // jungle pillars/vines
