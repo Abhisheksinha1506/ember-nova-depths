@@ -8,8 +8,29 @@ Cast spells through three dark zones, collect crystals and defeat the ruler of t
 
 **Play it:** https://ember-nova-depths.vercel.app
 
-
 ![ember-nova-depths Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/HTML)"]
+        UI["render.js, fx.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["paintArena, cracks, thorn, pillars"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Three.js"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Features
 
