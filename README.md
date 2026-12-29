@@ -8,6 +8,9 @@ Cast spells through three dark zones, collect crystals and defeat the ruler of t
 
 **Play it:** https://ember-nova-depths.vercel.app
 
+
+![ember-nova-depths Architecture](docs/architecture.svg)
+
 ## Features
 
 - Top-down exploration of three themed zones — Thornwilds, Ashen Halls,
